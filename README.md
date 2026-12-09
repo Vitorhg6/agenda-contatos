@@ -4,7 +4,15 @@ Agenda web com login por e-mail, cadastro, edição, exclusão e busca de contat
 
 ## Como executar
 
-Requer Python 3.12+, Git e acesso à internet.
+Requer Python 3.12+ e acesso à internet.
+
+**Windows (sem comandos):**
+
+1. Nesta página do GitHub, clique em **Code > Download ZIP**.
+2. Extraia o ZIP (botão direito > **Extrair Tudo**).
+3. Dê dois cliques em `abrir-agenda.bat`. Se o Windows exibir um aviso de segurança, confirme a execução.
+
+**Pelo terminal (requer Git):**
 
 ```bash
 git clone https://github.com/Vitorhg6/agenda-contatos.git
@@ -12,7 +20,7 @@ cd agenda-contatos
 python iniciar.py
 ```
 
-No Windows, também é possível dar dois cliques em `iniciar.bat`. No Linux/macOS, use `python3 iniciar.py`. O navegador abre automaticamente.
+No Linux/macOS, use `python3 iniciar.py`. Nos dois casos, o navegador abre automaticamente.
 
 O script pergunta um e-mail e uma senha para criar seu usuário (pressione Enter para pular). Acesse http://127.0.0.1:8000/ com ele ou com um dos usuários de teste:
 

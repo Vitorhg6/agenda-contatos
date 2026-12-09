@@ -80,7 +80,7 @@ def main():
         venv.create(VENV_DIR, with_pip=True)
 
     print('Instalando as dependências...')
-    executar('-m', 'pip', 'install', '--quiet', '-r', 'requirements.txt')
+    executar('-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', '-r', 'requirements.txt')
     executar('manage.py', 'migrate', '--verbosity', '0')
     executar('manage.py', 'shell', '--verbosity', '0', '-c', CRIAR_USUARIOS,
              **pedir_usuario())

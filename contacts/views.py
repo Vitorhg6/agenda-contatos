@@ -1,8 +1,11 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.messages.views import SuccessMessageMixin
 from django.db.models import Q
 from django.db.models.functions import Lower
-from django.views.generic import ListView
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, ListView
 
+from .forms import ContactForm
 from .models import Contact
 
 
@@ -36,3 +39,13 @@ class ContactListView(OwnerContactMixin, ListView):
         context = super().get_context_data(**kwargs)
         context['q'] = self.get_search_term()
         return context
+
+
+class ContactCreateView(OwnerContactMixin, SuccessMessageMixin, CreateView):
+    form_class = ContactForm
+    success_url = reverse_lazy('home')
+    success_message = 'Contato cadastrado com sucesso.'
+
+    def form_valid(self, form):
+        form.instance.owner = self.request.user
+        return super().form_valid(form)

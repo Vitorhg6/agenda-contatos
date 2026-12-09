@@ -2,9 +2,13 @@
 import getpass
 import os
 import re
+import socket
 import subprocess
 import sys
+import threading
+import time
 import venv
+import webbrowser
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -55,6 +59,18 @@ def pedir_usuario():
         return {}
 
 
+def abrir_navegador(porta):
+    """Abre a aplicação assim que o servidor responder."""
+    for _ in range(60):
+        try:
+            socket.create_connection(('127.0.0.1', porta), timeout=1).close()
+        except OSError:
+            time.sleep(0.5)
+        else:
+            webbrowser.open(f'http://127.0.0.1:{porta}/')
+            return
+
+
 def main():
     if sys.version_info < (3, 12):
         sys.exit('É necessário Python 3.12 ou superior.')
@@ -72,6 +88,8 @@ def main():
     print('\nUsuários de teste: teste@example.com e teste2@example.com')
     print('Senha: senha-teste-123\n')
     # Argumentos extras vão para o runserver (ex.: python iniciar.py 8080).
+    porta = next((int(a) for a in sys.argv[1:] if a.isdigit()), 8000)
+    threading.Thread(target=abrir_navegador, args=(porta,), daemon=True).start()
     executar('manage.py', 'runserver', *sys.argv[1:])
 
 

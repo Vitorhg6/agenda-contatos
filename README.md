@@ -12,7 +12,7 @@ cd agenda-contatos
 python iniciar.py
 ```
 
-No Linux/macOS, use `python3 iniciar.py`.
+No Windows, também é possível dar dois cliques em `iniciar.bat`. No Linux/macOS, use `python3 iniciar.py`. O navegador abre automaticamente.
 
 O script pergunta um e-mail e uma senha para criar seu usuário (pressione Enter para pular). Acesse http://127.0.0.1:8000/ com ele ou com um dos usuários de teste:
 

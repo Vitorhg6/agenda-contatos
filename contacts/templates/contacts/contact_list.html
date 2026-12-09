@@ -22,6 +22,7 @@
                     <th>Telefone</th>
                     <th>E-mail</th>
                     <th>Empresa</th>
+                    <th class="text-end">Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -31,6 +32,9 @@
                         <td>{{ contact.phone }}</td>
                         <td>{{ contact.email }}</td>
                         <td>{{ contact.company }}</td>
+                        <td class="text-end text-nowrap">
+                            <a href="{% url 'contact_update' contact.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+                        </td>
                     </tr>
                 {% endfor %}
             </tbody>

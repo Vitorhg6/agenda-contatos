@@ -3,7 +3,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.db.models import Q
 from django.db.models.functions import Lower
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, ListView
+from django.views.generic import CreateView, ListView, UpdateView
 
 from .forms import ContactForm
 from .models import Contact
@@ -49,3 +49,9 @@ class ContactCreateView(OwnerContactMixin, SuccessMessageMixin, CreateView):
     def form_valid(self, form):
         form.instance.owner = self.request.user
         return super().form_valid(form)
+
+
+class ContactUpdateView(OwnerContactMixin, SuccessMessageMixin, UpdateView):
+    form_class = ContactForm
+    success_url = reverse_lazy('home')
+    success_message = 'Contato atualizado com sucesso.'

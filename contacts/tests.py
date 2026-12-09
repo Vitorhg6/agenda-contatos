@@ -103,3 +103,59 @@ class ContactSearchTests(TestCase):
 
     def test_search_without_results(self):
         self.assertEqual(self.search('inexistente'), [])
+
+
+class ContactIsolationTests(TestCase):
+    """O usuário B não pode ver nem alterar os contatos do usuário A."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.user_a = User.objects.create_user('a@example.com', 'senha-de-teste-123')
+        cls.user_b = User.objects.create_user('b@example.com', 'senha-de-teste-123')
+        cls.contact_a = Contact.objects.create(
+            owner=cls.user_a,
+            name='Contato de A',
+            phone='3333-3333',
+            email='contato@gama.com',
+        )
+
+    def setUp(self):
+        self.client.force_login(self.user_b)
+
+    def assert_contact_unchanged(self):
+        self.contact_a.refresh_from_db()
+        self.assertEqual(self.contact_a.name, 'Contato de A')
+        self.assertEqual(self.contact_a.owner, self.user_a)
+
+    def test_list_hides_other_users_contacts(self):
+        response = self.client.get(reverse('home'))
+
+        self.assertQuerySetEqual(response.context['contacts'], [])
+        self.assertNotContains(response, 'Contato de A')
+
+    def test_search_hides_other_users_contacts(self):
+        for term in ['Contato de A', '3333', 'gama.com']:
+            with self.subTest(term=term):
+                response = self.client.get(reverse('home'), {'q': term})
+                self.assertQuerySetEqual(response.context['contacts'], [])
+
+    def test_edit_other_users_contact_returns_404(self):
+        url = reverse('contact_update', args=[self.contact_a.pk])
+
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertEqual(self.client.post(url, {'name': 'Invadido'}).status_code, 404)
+        self.assert_contact_unchanged()
+
+    def test_delete_other_users_contact_returns_404(self):
+        url = reverse('contact_delete', args=[self.contact_a.pk])
+
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertEqual(self.client.post(url).status_code, 404)
+        self.assert_contact_unchanged()
+
+    def test_create_ignores_owner_sent_in_form(self):
+        self.client.post(
+            reverse('contact_create'), {'name': 'Novo', 'owner': self.user_a.pk}
+        )
+
+        self.assertEqual(Contact.objects.get(name='Novo').owner, self.user_b)

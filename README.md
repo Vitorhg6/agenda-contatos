@@ -14,14 +14,14 @@ python iniciar.py
 
 No Linux/macOS, use `python3 iniciar.py`.
 
-Acesse http://127.0.0.1:8000/ com um dos usuários de teste:
+O script pergunta um e-mail e uma senha para criar seu usuário (pressione Enter para pular). Acesse http://127.0.0.1:8000/ com ele ou com um dos usuários de teste:
 
 | E-mail | Senha |
 |---|---|
 | `teste@example.com` | `senha-teste-123` |
 | `teste2@example.com` | `senha-teste-123` |
 
-São dois para conferir que um não vê os contatos do outro. O script cria o ambiente virtual, instala as dependências, cria esses usuários e inicia o servidor. Para encerrar, use `Ctrl+C`.
+São dois para conferir que um não vê os contatos do outro. O script cria o ambiente virtual, instala as dependências, cria os usuários e inicia o servidor. Para encerrar, use `Ctrl+C`.
 
 ## Testes
 

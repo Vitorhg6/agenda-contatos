@@ -1,5 +1,7 @@
 """Prepara o ambiente e inicia a aplicação: python iniciar.py"""
+import getpass
 import os
+import re
 import subprocess
 import sys
 import venv
@@ -11,17 +13,46 @@ PYTHON = VENV_DIR / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
 
 # Usuários de demonstração, apenas para uso local.
 CRIAR_USUARIOS = """
+import os
 from django.contrib.auth import get_user_model
 
 User = get_user_model()
 for email in ('teste@example.com', 'teste2@example.com'):
     if not User.objects.filter(email=email).exists():
         User.objects.create_user(email, 'senha-teste-123')
+
+email = User.objects.normalize_email(os.environ.get('NOVO_EMAIL', ''))
+if email:
+    if User.objects.filter(email=email).exists():
+        print(f'{email} já existe: a senha anterior foi mantida.')
+    else:
+        User.objects.create_user(email, os.environ['NOVA_SENHA'])
+        print(f'Usuário {email} criado.')
 """
 
 
-def executar(*args):
-    subprocess.run([str(PYTHON), *args], cwd=BASE_DIR, check=True)
+def executar(*args, **variaveis):
+    env = {**os.environ, **variaveis}
+    subprocess.run([str(PYTHON), *args], cwd=BASE_DIR, env=env, check=True)
+
+
+def pedir_usuario():
+    """Pergunta os dados de um usuário próprio. Retorna vazio se for pulado."""
+    print('\nCrie seu usuário ou pressione Enter para usar só os de teste.')
+    try:
+        while True:
+            email = input('E-mail: ').strip()
+            if not email:
+                return {}
+            if not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', email):
+                print('E-mail inválido.')
+                continue
+            senha = getpass.getpass('Senha (não aparece ao digitar): ')
+            if senha and senha == getpass.getpass('Repita a senha: '):
+                return {'NOVO_EMAIL': email, 'NOVA_SENHA': senha}
+            print('Senha vazia ou diferente. Tente novamente.')
+    except EOFError:
+        return {}
 
 
 def main():
@@ -35,7 +66,8 @@ def main():
     print('Instalando as dependências...')
     executar('-m', 'pip', 'install', '--quiet', '-r', 'requirements.txt')
     executar('manage.py', 'migrate', '--verbosity', '0')
-    executar('manage.py', 'shell', '--verbosity', '0', '-c', CRIAR_USUARIOS)
+    executar('manage.py', 'shell', '--verbosity', '0', '-c', CRIAR_USUARIOS,
+             **pedir_usuario())
 
     print('\nUsuários de teste: teste@example.com e teste2@example.com')
     print('Senha: senha-teste-123\n')

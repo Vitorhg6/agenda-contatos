@@ -4,7 +4,12 @@ Agenda web com login por e-mail, cadastro, edição, exclusão e busca de contat
 
 ## Como executar
 
-Requer Python 3.12+ e acesso à internet.
+### Pré-requisitos
+
+- **Python 3.12 ou superior** instalado. Se não tiver, baixe em https://www.python.org/downloads/ e, caso o instalador mostre a opção **Add python.exe to PATH**, marque-a.
+- Acesso à internet (para instalar o Django na primeira execução e carregar o Bootstrap).
+
+Não é preciso instalar o Django nem configurar o banco de dados.
 
 **Windows (sem comandos):**
 
@@ -22,14 +27,25 @@ python iniciar.py
 
 No Linux/macOS, use `python3 iniciar.py`. Nos dois casos, o navegador abre automaticamente.
 
-O script pergunta um e-mail e uma senha para criar seu usuário (pressione Enter para pular). Acesse http://127.0.0.1:8000/ com ele ou com um dos usuários de teste:
+### O que acontece na execução
+
+1. Cria o ambiente virtual e instala as dependências (a primeira vez demora um pouco).
+2. Prepara o banco de dados e os usuários de teste.
+3. Pergunta um e-mail e uma senha para criar seu próprio usuário. Pressione Enter para pular. A senha não aparece enquanto é digitada.
+4. Inicia o servidor e abre o navegador em http://127.0.0.1:8000/.
+
+Mantenha a janela do terminal aberta durante o uso. Para encerrar, use `Ctrl+C` ou feche a janela.
+
+### Usuários de teste
+
+Entre com o usuário que você criou ou com um destes:
 
 | E-mail | Senha |
 |---|---|
 | `teste@example.com` | `senha-teste-123` |
 | `teste2@example.com` | `senha-teste-123` |
 
-São dois para conferir que um não vê os contatos do outro. O script cria o ambiente virtual, instala as dependências, cria os usuários e inicia o servidor. Para encerrar, use `Ctrl+C`.
+São dois para conferir que um não vê os contatos do outro.
 
 ## Testes
 

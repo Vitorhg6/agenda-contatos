@@ -3,34 +3,35 @@
 {% block title %}Entrar - Agenda de Contatos{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-sm-8 col-md-6 col-lg-4">
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <h1 class="h4 mb-3">Entrar</h1>
-
-                {% if form.non_field_errors %}
-                    <div class="alert alert-danger">{{ form.non_field_errors|join:" " }}</div>
-                {% endif %}
-
-                <form method="post">
-                    {% csrf_token %}
-                    <input type="hidden" name="next" value="{{ next }}">
-                    <div class="mb-3">
-                        <label for="id_username" class="form-label">E-mail</label>
-                        <input type="email" name="username" id="id_username" class="form-control"
-                               value="{{ form.username.value|default_if_none:'' }}"
-                               autocomplete="email" required autofocus>
-                    </div>
-                    <div class="mb-3">
-                        <label for="id_password" class="form-label">Senha</label>
-                        <input type="password" name="password" id="id_password" class="form-control"
-                               autocomplete="current-password" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Entrar</button>
-                </form>
-            </div>
-        </div>
+<div class="card-brand login-card">
+    <div class="login-logo">
+        <strong>AGENDA</strong>
+        <span>de Contatos</span>
     </div>
+    <h1 class="h3 text-center page-title mb-1" style="font-size:1.7rem">Agenda de Contatos</h1>
+    <p class="text-center page-subtitle mb-4">Acesse sua conta para gerenciar seus contatos.</p>
+
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors|join:" " }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="mb-3">
+            <label for="id_username" class="form-label">E-mail</label>
+            <input type="email" name="username" id="id_username" class="form-control"
+                   placeholder="seu@email.com"
+                   value="{{ form.username.value|default_if_none:'' }}"
+                   autocomplete="email" required autofocus>
+        </div>
+        <div class="mb-4">
+            <label for="id_password" class="form-label">Senha</label>
+            <input type="password" name="password" id="id_password" class="form-control"
+                   autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-entrar w-100">Entrar <i class="bi bi-arrow-right"></i></button>
+    </form>
+    <p class="login-footer mb-0"><i class="bi bi-shield-check"></i> Cada usuário acessa somente os próprios contatos.</p>
 </div>
 {% endblock %}

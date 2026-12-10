@@ -126,4 +126,9 @@ Outros pontos:
 
 ## Uso de IA
 
-Desenvolvido com o Claude Code: o autor definiu os requisitos, conduziu as etapas e conferiu a interface no navegador; a IA escreveu o código, os testes e a documentação e fez os commits.
+O projeto foi desenvolvido com o Claude Code (assistente de IA no terminal).
+
+- **Autor:** definiu os requisitos, a stack, a forma de trabalho (commits pequenos e progressivos) e as referências visuais; conduziu cada etapa por instruções, conferiu a interface no navegador e decidiu o que entrava ou não.
+- **IA:** escreveu o código, os testes, os scripts de execução e a documentação, seguindo essas instruções, e fez os commits. Também aplicou a estilização a partir das telas de referência enviadas pelo autor.
+- **Limites:** a IA não conseguiu abrir o visual com o Bootstrap no ambiente em que trabalhou; a conferência visual foi feita pelo autor.
+- **Revisão:** o código e as decisões documentadas aqui foram revisados pelo autor, que responde por eles.

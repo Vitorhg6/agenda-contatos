@@ -25,7 +25,7 @@ cd agenda-contatos
 python iniciar.py
 ```
 
-No Linux/macOS, use `python3 iniciar.py`. Nos dois casos, o navegador abre automaticamente.
+No Linux/macOS, use `python3 iniciar.py`. Nos dois casos, o navegador abre automaticamente. Se a porta 8000 estiver ocupada, use `python iniciar.py 8080`.
 
 ### O que acontece na execução
 
@@ -61,7 +61,7 @@ São 20 testes, cobrindo autenticação, CRUD, busca e isolamento entre usuário
 
 | Tecnologia | Motivo |
 |---|---|
-| Python e Django | Autenticação, ORM, formulários, proteção CSRF e testes já inclusos |
+| Python e Django | Autenticação, ORM, formulários, proteção CSRF e testes já inclusos, e também por eu estar começando em Python |
 | SQLite | Não exige instalar nem configurar um servidor de banco |
 | Bootstrap via CDN | Interface responsiva sem etapa de build no frontend |
 | Django Test Framework | Testes sem dependências extras |
@@ -112,13 +112,14 @@ static/     estilos próprios (css/estilo.css) sobre o Bootstrap
 ## Minhas considerações
 
 ### Impressões
-- [PREENCHER COM SUAS PALAVRAS]
+- A princípio um projeto simples, onde busquei adicionar algo básico e funcional, atendendo todas as funcionalidades solicitadas no escopo do projeto.
 
 ### Aprendizados
-- [PREENCHER COM SUAS PALAVRAS]
+- Durante o projeto, entendi alguns conceitos mais técnicos e como aplicar na prática o raciocínio da organização. O que mais contribuiu para mim foi fazer a gestão do projeto: pensar em como começar e ser pontual nas solicitações e correções à ferramenta, buscando soluções rápidas e funcionais para cumprir o prazo. Ao final, retornei aos pontos em que tinha dúvidas para compreender melhor o que foi feito.
 
-### Próximos passos
-- [PREENCHER COM SUAS PALAVRAS]
+### O que eu faria com mais tempo
+- Tentaria otimizar mais a execução da aplicação e trabalhar nos aspectos visuais de apresentação das telas, e também eliminar algumas das limitações citadas neste arquivo.
 
-### Uso do Claude Code
-Usei o Claude Code como assistente: defini os requisitos, a stack e as referências visuais, e ele escreveu o código, os testes, os scripts e a documentação, além de fazer commits. A conferência visual foi feita por mim.
+### Uso de Inteligência Artificial
+- Execução de código: Claude Code. Auxílio na organização das etapas: Gemini.
+- O projeto foi realizado inteiramente utilizando inteligência artificial, onde organizei as etapas e prioridades, passei as ferramentas que iríamos utilizar visando minhas familiaridades de compreensão, fiz a validação e verifiquei o funcionamento antes de cada commit. Neste projeto, utilizei a ferramenta do Claude Code na construção do código, integrado com o GitHub, e a IDE escolhida foi o Visual Studio Code

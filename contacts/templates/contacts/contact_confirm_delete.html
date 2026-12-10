@@ -3,13 +3,16 @@
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-8 col-lg-6">
-        <div class="card card-body shadow-sm">
-            <h1 class="h4">Excluir contato</h1>
+        <div class="card-brand p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="card-icon" style="background:#fbe9e7;color:#b3382f"><i class="bi bi-trash"></i></span>
+                <h1 class="page-title mb-0" style="font-size:1.6rem">Excluir contato</h1>
+            </div>
             <p>Tem certeza que deseja excluir <strong>{{ object.name }}</strong>? Esta ação não pode ser desfeita.</p>
             <form method="post" class="d-flex gap-2">
                 {% csrf_token %}
-                <button type="submit" class="btn btn-danger">Excluir</button>
-                <a href="{% url 'home' %}" class="btn btn-outline-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-danger" style="border-radius:.7rem">Excluir</button>
+                <a href="{% url 'home' %}" class="btn btn-soft">Cancelar</a>
             </form>
         </div>
     </div>

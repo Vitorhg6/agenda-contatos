@@ -1,49 +1,53 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h4 mb-0">Meus contatos</h1>
-    <a href="{% url 'contact_create' %}" class="btn btn-primary">Novo contato</a>
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <h1 class="page-title mb-1">Contatos</h1>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="page-subtitle">Gerencie sua agenda de contatos</span>
+            <span class="badge badge-total">
+                <i class="bi bi-circle-fill" style="font-size:.5rem"></i>
+                {{ contacts|length }} contato{{ contacts|length|pluralize }}
+            </span>
+        </div>
+    </div>
+    <a href="{% url 'contact_create' %}" class="btn btn-brand"><i class="bi bi-plus-circle"></i> Novo contato</a>
 </div>
 
-<form method="get" class="input-group mb-3" role="search">
+<form method="get" class="search-box input-group mb-4" role="search">
+    <span class="input-group-text bg-transparent border-0"><i class="bi bi-search"></i></span>
     <input type="search" name="q" value="{{ q }}" class="form-control"
-           placeholder="Buscar por nome, telefone ou e-mail" aria-label="Buscar contatos">
-    <button type="submit" class="btn btn-outline-primary">Buscar</button>
-    {% if q %}<a href="{% url 'home' %}" class="btn btn-outline-secondary">Limpar</a>{% endif %}
+           placeholder="Buscar por nome, telefone ou e-mail..." aria-label="Buscar contatos">
+    {% if q %}<a href="{% url 'home' %}" class="btn btn-link text-secondary">Limpar</a>{% endif %}
+    <button type="submit" class="btn btn-brand m-1">Buscar</button>
 </form>
 
 {% if contacts %}
-    <div class="table-responsive">
-        <table class="table table-hover bg-white align-middle">
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Telefone</th>
-                    <th>E-mail</th>
-                    <th>Empresa</th>
-                    <th class="text-end">Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for contact in contacts %}
-                    <tr>
-                        <td>{{ contact.name }}</td>
-                        <td>{{ contact.phone }}</td>
-                        <td>{{ contact.email }}</td>
-                        <td>{{ contact.company }}</td>
-                        <td class="text-end text-nowrap">
-                            <a href="{% url 'contact_update' contact.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
-                            <a href="{% url 'contact_delete' contact.pk %}" class="btn btn-sm btn-outline-danger">Excluir</a>
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+    <div class="list-head contact-grid mb-2">
+        <span>Contato</span><span>Telefone</span><span>E-mail</span><span>Empresa</span><span class="text-end">Ações</span>
     </div>
+    <div class="d-flex flex-column gap-3">
+        {% for contact in contacts %}
+            <div class="contact-row contact-grid">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="contact-avatar" style="background: hsl({{ contact.pk|add:0 }}0, 35%, 38%)">{{ contact.name|slice:":1"|upper }}</span>
+                    <span class="contact-name">{{ contact.name }}</span>
+                </div>
+                <div class="contact-cell">{% if contact.phone %}<i class="bi bi-telephone text-secondary me-1"></i>{{ contact.phone }}{% endif %}</div>
+                <div class="contact-cell">{% if contact.email %}<i class="bi bi-envelope text-secondary me-1"></i>{{ contact.email }}{% endif %}</div>
+                <div class="contact-cell">{% if contact.company %}<i class="bi bi-building text-secondary me-1"></i>{{ contact.company }}{% endif %}</div>
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{% url 'contact_update' contact.pk %}" class="btn-icon btn-icon-edit" title="Editar" aria-label="Editar {{ contact.name }}"><i class="bi bi-pencil"></i></a>
+                    <a href="{% url 'contact_delete' contact.pk %}" class="btn-icon btn-icon-delete" title="Excluir" aria-label="Excluir {{ contact.name }}"><i class="bi bi-trash"></i></a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <p class="list-footer mt-4 mb-0">Mostrando {{ contacts|length }} contato{{ contacts|length|pluralize }}</p>
 {% elif q %}
-    <p class="text-muted">Nenhum contato encontrado para "{{ q }}".</p>
+    <div class="empty-state">Nenhum contato encontrado para "{{ q }}".</div>
 {% else %}
-    <p class="text-muted">Você ainda não tem contatos.</p>
+    <div class="empty-state">Você ainda não tem contatos.</div>
 {% endif %}
 {% endblock %}

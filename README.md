@@ -47,6 +47,10 @@ Entre com o usuário que você criou ou com um destes:
 
 São dois para conferir que um não vê os contatos do outro.
 
+### Entrar com outro usuário
+
+Não há tela de cadastro: só é possível entrar com um usuário já criado. Para criar um novo, encerre a aplicação, abra-a de novo (`abrir-agenda.bat` ou `python iniciar.py`) e, quando o terminal pedir, informe o novo e-mail e a senha. Os usuários e contatos anteriores são mantidos.
+
 ## Como usar
 
 1. Entre com um dos usuários de teste (ou o que você criou na execução).

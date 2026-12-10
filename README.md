@@ -109,13 +109,19 @@ Para cada escolha: o que foi escolhido, alternativas consideradas, por quê e o 
 - Recuperação de senha e verificação de e-mail.
 - Usuários de teste com senha pública, que devem ser removidos fora do ambiente local.
 
-## Limitações conhecidas
+## O que ficou de fora e por quê
 
-- Somente para uso local: `SECRET_KEY` no código, `DEBUG` ativado e usuários de teste com senha pública.
-- A busca não ignora acentos ("jose" não encontra "José").
-- O e-mail no login diferencia maiúsculas de minúsculas.
+O escopo ficou nos requisitos pedidos. Com mais tempo, ou em produção:
+
+- **Cadastro de usuário pela interface e recuperação de senha:** fora dos requisitos; os usuários são criados pelo `iniciar.py` ou pelo `createsuperuser`. Em produção seriam necessários, com verificação de e-mail.
+- **Paginação:** a lista mostra todos os contatos. Em produção, com muitos registros, seria o primeiro ajuste.
+- **Busca sem acento:** a busca não ignora acentos ("jose" não encontra "José"). O SQLite não faz isso nativamente; em PostgreSQL seria resolvido com `unaccent`.
+- **E-mail no login:** diferencia maiúsculas de minúsculas; o ideal seria normalizar ao salvar e ao autenticar.
+- **Configuração de produção:** `SECRET_KEY` em variável de ambiente, `DEBUG` desligado, HTTPS e banco de dados em servidor.
+- **Mais recursos do visual de referência** (menu lateral, filtros, notificações): não pedidos, então não foram implementados.
+
+Outros pontos:
 - No `/admin/`, superusuários veem os contatos de todos (para criar um: `manage.py createsuperuser`).
-- Não há cadastro de usuário pela interface, recuperação de senha nem paginação.
 - Os dados criados localmente alteram o `db.sqlite3`; não faça commit deles.
 
 ## Uso de IA

@@ -78,14 +78,36 @@ static/     estilos próprios (css/estilo.css) sobre o Bootstrap
 
 ## Decisões técnicas
 
-- **Usuário customizado (`accounts.User`):** o login é por e-mail, então ele substitui o `username` como identificador. Foi definido antes da primeira migration, porque trocar o modelo de usuário depois é trabalhoso.
-- **Views nativas (`LoginView`, `ListView`, `CreateView` etc.):** resolvem autenticação e CRUD com pouco código e comportamento já testado pelo Django.
-- **Isolamento em um só lugar:** o `OwnerContactMixin` exige login e filtra os contatos pelo usuário logado, evitando repetir (e esquecer) o filtro em cada view.
-- **404 para contato alheio:** não revela que o registro existe.
-- **Dono definido no servidor:** o campo não faz parte do formulário, então não pode ser forjado na requisição.
-- **Logout e exclusão via POST:** um simples link não consegue encerrar a sessão nem apagar dados.
-- **Banco versionado:** o `db.sqlite3` vai no repositório com as migrations aplicadas e sem dados.
-- **Sem API ou frontend separado:** os requisitos são atendidos com templates renderizados no servidor.
+Para cada escolha: o que foi escolhido, alternativas consideradas, por quê e o custo.
+
+- **Django com templates no servidor.** Alternativas: Flask, ou API (Django REST/FastAPI) com frontend separado. Django já traz autenticação, ORM, CSRF e testes, e uma aplicação renderizada no servidor tem menos partes para configurar e defender. Custo: sem API para outros clientes (mobile, por exemplo) e páginas recarregam a cada ação.
+- **SQLite.** Alternativa: PostgreSQL. Não exige instalar nem configurar servidor, e quem avalia roda o projeto com um comando. Custo: não serve para muitos acessos simultâneos e exigiria migração em produção.
+- **Autenticação por sessão do Django.** Alternativas: JWT e provedor externo (Google etc.). Sessão é o padrão do Django, revogável no servidor e sem token para guardar no navegador. Custo: não atende clientes sem cookies.
+- **Usuário customizado (`accounts.User`) com login por e-mail.** Alternativa: manter `username` e só pedir o e-mail no cadastro. O requisito é entrar com e-mail, e definir o modelo antes da primeira migration evita uma troca trabalhosa depois. Custo: um app a mais para manter.
+- **Views genéricas nativas (`LoginView`, `ListView`, `CreateView` etc.).** Alternativa: views escritas à mão. Menos código e comportamento já testado pelo Django. Custo: personalizações fora do padrão exigem sobrescrever métodos.
+- **Isolamento em um só lugar (`OwnerContactMixin`).** Alternativa: filtrar por usuário em cada view. O mixin exige login e filtra pelo dono, então uma view nova não esquece o filtro. Custo: quem criar uma view de contatos precisa lembrar de usar o mixin (os testes de isolamento cobrem esse risco).
+- **404 para contato de outro usuário.** Alternativa: 403. O 404 não revela que o registro existe.
+- **Dono definido no servidor.** O campo `owner` não está no formulário, então não pode ser forjado na requisição.
+- **Logout e exclusão via POST.** Alternativa: links GET. Um link não consegue encerrar a sessão nem apagar dados. Custo: a exclusão passa por uma página de confirmação.
+- **Bootstrap por CDN e CSS próprio.** Alternativas: instalar Bootstrap localmente, Tailwind ou um framework JavaScript. Não exige etapa de build. Custo: precisa de internet para carregar o visual.
+- **Banco versionado.** O `db.sqlite3` vai no repositório com as migrations aplicadas e sem dados, para o projeto rodar logo após clonar. Custo: risco de commitar dados locais por engano.
+- **Script `iniciar.py`.** Alternativa: só documentar os comandos. Reduz os passos de execução a um, inclusive no Windows. Custo: mais código para manter e que não faz parte da aplicação.
+
+## Segurança
+
+**O que foi feito**
+- **Senhas:** armazenadas com hash (PBKDF2 do Django, com salt) e validadas pelos validadores padrão do Django ao criar usuários pelas ferramentas do Django.
+- **Sessão:** gerenciada pelo Django, com cookie de sessão e logout que invalida a sessão no servidor.
+- **CSRF:** proteção ativa em todos os formulários, incluindo logout e exclusão.
+- **Dados de contatos:** todas as consultas são filtradas pelo usuário logado; contato alheio retorna 404; o dono é definido no servidor. Os testes cobrem listagem, busca, edição e exclusão entre dois usuários.
+- **Injeção e XSS:** consultas feitas pelo ORM e escape automático dos templates.
+
+**O que ainda falta**
+- `SECRET_KEY` no código e `DEBUG` ativado: o projeto só é adequado para uso local.
+- HTTPS e cookies marcados como `Secure`, além de `ALLOWED_HOSTS` configurado.
+- Limite de tentativas de login (proteção contra força bruta).
+- Recuperação de senha e verificação de e-mail.
+- Usuários de teste com senha pública, que devem ser removidos fora do ambiente local.
 
 ## Limitações conhecidas
 

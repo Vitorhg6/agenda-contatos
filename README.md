@@ -96,7 +96,7 @@ Para cada escolha: o que foi escolhido, alternativas consideradas, por quê e o 
 ## Segurança
 
 **O que foi feito**
-- **Senhas:** armazenadas com hash (PBKDF2 do Django, com salt) e validadas pelos validadores padrão do Django ao criar usuários pelas ferramentas do Django.
+- **Senhas:** armazenadas com hash (PBKDF2 do Django, com salt). Os validadores de senha do Django estão configurados, mas só valem em `createsuperuser` e no admin; o `iniciar.py` cria usuários sem passar por eles.
 - **Sessão:** gerenciada pelo Django, com cookie de sessão e logout que invalida a sessão no servidor.
 - **CSRF:** proteção ativa em todos os formulários, incluindo logout e exclusão.
 - **Dados de contatos:** todas as consultas são filtradas pelo usuário logado; contato alheio retorna 404; o dono é definido no servidor. Os testes cobrem listagem, busca, edição e exclusão entre dois usuários.

@@ -73,6 +73,7 @@ config/     configurações e URLs do projeto
 accounts/   modelo de usuário e rotas de login/logout
 contacts/   modelo, formulário, views, templates e testes dos contatos
 templates/  layout base e tela de login
+static/     estilos próprios (css/estilo.css) sobre o Bootstrap
 ```
 
 ## Decisões técnicas

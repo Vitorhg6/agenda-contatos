@@ -47,6 +47,16 @@ Entre com o usuário que você criou ou com um destes:
 
 São dois para conferir que um não vê os contatos do outro.
 
+## Como usar
+
+1. Entre com um dos usuários de teste (ou o que você criou na execução).
+2. Em **Novo contato**, preencha ao menos o nome e salve. Telefone, e-mail, empresa e observações são opcionais.
+3. Use a caixa de busca para filtrar por nome, telefone ou e-mail; **Limpar** volta à lista completa.
+4. O lápis edita o contato; a lixeira abre uma tela de confirmação antes de excluir.
+5. **Sair**, no canto superior direito, encerra a sessão.
+
+Para conferir o isolamento entre usuários: cadastre um contato com `teste@example.com`, saia e entre com `teste2@example.com`. A lista dele não mostra esse contato.
+
 ## Testes
 
 Após a primeira execução:

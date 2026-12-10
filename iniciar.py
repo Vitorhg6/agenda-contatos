@@ -71,24 +71,46 @@ def abrir_navegador(porta):
             return
 
 
+def etapa(numero, texto):
+    print(f'\n[{numero}/5] {texto}', flush=True)
+
+
 def main():
     if sys.version_info < (3, 12):
         sys.exit('É necessário Python 3.12 ou superior.')
 
-    if not PYTHON.exists():
-        print('Criando o ambiente virtual...')
-        venv.create(VENV_DIR, with_pip=True)
+    print('=== Agenda de Contatos ===')
+    print('Preparando a aplicação. Na primeira execução isso pode levar cerca de 1 minuto.')
+    print('Não feche esta janela.')
 
-    print('Instalando as dependências...')
+    etapa(1, 'Verificando o ambiente virtual...')
+    if PYTHON.exists():
+        print('Ambiente virtual já existe. Nada a fazer.')
+    else:
+        print('Criando o ambiente virtual (pasta venv)... aguarde.')
+        venv.create(VENV_DIR, with_pip=True)
+        print('Ambiente virtual criado.')
+
+    etapa(2, 'Instalando as dependências (requirements.txt)... aguarde, esta é a etapa mais demorada.')
     executar('-m', 'pip', 'install', '--quiet', '--disable-pip-version-check', '-r', 'requirements.txt')
+    print('Dependências instaladas.')
+
+    etapa(3, 'Preparando o banco de dados (migrations)...')
     executar('manage.py', 'migrate', '--verbosity', '0')
+    print('Banco de dados pronto.')
+
+    etapa(4, 'Criando os usuários de teste...')
     executar('manage.py', 'shell', '--verbosity', '0', '-c', CRIAR_USUARIOS,
              **pedir_usuario())
+    print('Usuários prontos.')
 
-    print('\nUsuários de teste: teste@example.com e teste2@example.com')
-    print('Senha: senha-teste-123\n')
+    etapa(5, 'Iniciando o servidor...')
+    print('Usuários de teste: teste@example.com e teste2@example.com')
+    print('Senha: senha-teste-123')
     # Argumentos extras vão para o runserver (ex.: python iniciar.py 8080).
     porta = next((int(a) for a in sys.argv[1:] if a.isdigit()), 8000)
+    print(f'O navegador abrirá em http://127.0.0.1:{porta}/ assim que o servidor responder.')
+    print('Servidor em execução. Para encerrar, pressione Ctrl+C ou feche esta janela.\n')
     threading.Thread(target=abrir_navegador, args=(porta,), daemon=True).start()
     executar('manage.py', 'runserver', *sys.argv[1:])
 
